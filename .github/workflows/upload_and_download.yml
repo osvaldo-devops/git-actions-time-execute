@@ -13,7 +13,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: my-artifact
-          path: Readme.md
+          path: README.md
 
   download:
       needs: upload
@@ -23,7 +23,7 @@ jobs:
           uses: actions/download-artifact@v3
           with:
             name: my-artifact
-            path: Readme.md
+            path: README.md
 
         - name: List Downloaded Files
-          run: cat Readme.md
+          run: cat README.md
