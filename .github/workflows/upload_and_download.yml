@@ -26,7 +26,6 @@ jobs:
           uses: actions/download-artifact@v8
           with:
             name: my-artifact
-            path: README.md
 
         - name: List Downloaded Files
           run: cat README.md
