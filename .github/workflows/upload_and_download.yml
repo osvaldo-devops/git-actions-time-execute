@@ -9,6 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Listar os Files do Repositório
+        run: ls -a
+
       - name: Upload File
         uses: actions/upload-artifact@v7
         with:
