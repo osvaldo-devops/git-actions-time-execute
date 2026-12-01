@@ -1,0 +1,29 @@
+name: Upload and Download
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload File
+        uses: actions/upload-artifact@v3
+        with:
+          name: my-artifact
+          path: Readme.md
+
+  download:
+      needs: upload
+      runs-on: ubuntu-latest
+      steps:
+        - name: Download File
+          uses: actions/download-artifact@v3
+          with:
+            name: my-artifact
+            path: my-artifact
+
+        - name: List Downloaded Files
+          run: cat Readme.md
