@@ -19,14 +19,19 @@ jobs:
           path: README.md
 
   download:
-      needs: upload
-      runs-on: ubuntu-latest
-      steps:
-        - name: Download File
-          uses: actions/download-artifact@v8
-          with:
-            name: my-artifact
-            path: README.md
+    needs: upload
+    runs-on: ubuntu-latest
+    steps:
+      - name: List Downloaded Files
+        run: |
+            ls -lah downloaded-files/
+            cat downloaded-files/README.md
 
-        - name: List Downloaded Files
-          run: cat README.md
+      - name: Download File
+        uses: actions/download-artifact@v8
+        with:
+             name: my-artifact
+             path: README.md
+
+      - name: List Downloaded Files
+        run: cat README.md
