@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Upload File
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: my-artifact
           path: Readme.md
@@ -23,7 +23,7 @@ jobs:
           uses: actions/download-artifact@v3
           with:
             name: my-artifact
-            path: my-artifact
+            path: Readme.md
 
         - name: List Downloaded Files
           run: cat Readme.md
