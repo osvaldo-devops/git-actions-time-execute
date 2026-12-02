@@ -1,0 +1,41 @@
+
+name: Concurrency Lab
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: odoo-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Start Deploy
+        run: |
+          echo "================================"
+          echo "DEPLOY INICIADO"
+          echo "Workflow: ${{ github.run_number }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "================================"
+
+      - name: Simulate Deployment
+        run: |
+          echo "A preparar ambiente..."
+          sleep 15
+
+          echo "A atualizar aplicacao..."
+          sleep 30
+
+          echo "A reiniciar servicos..."
+          sleep 30
+
+          echo "Deploy concluido!"
+
+      - name: Finish
+        run: |
+          echo "Workflow terminado!"
