@@ -21,7 +21,7 @@ jobs:
           echo "DEPLOY INICIADO"
           echo "Workflow: ${{ github.run_number }}"
           echo "Commit: ${{ github.sha }}"
-          echo "==============================="
+          echo "=============================== = " 
 
       - name: Simulate Deployment
         run: |
